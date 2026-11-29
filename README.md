@@ -1,6 +1,6 @@
 # Ink from 79 AD: scroll gallery
 
-Free Windows app: https://github.com/jamiejmann/vesuvius-cpu-reader/releases/tag/v1.0.0
+Free Windows app: https://github.com/jamiejmann/vesuvius-cpu-reader/releases/latest
 
 Static site (plain HTML/CSS/JS + OpenSeadragon) showing published ink maps from ten Herculaneum
 scrolls and fragments. Six PHerc. 1447 pieces were read on a CPU with
