@@ -12,6 +12,7 @@ Only the team's published data is shown. No new text is claimed.
 
 - Preview locally: `cd gallery && python3 -m http.server 8811` then open http://127.0.0.1:8811/
 - Rebuild pages/share cards after changing text: `python gallery_work/build_site.py`
+- Beginner guide: `start-here.html` (“How to look at these scrolls”), linked from the home page.
 - Per piece: `pieces/<slug>.html` (own Open Graph/Twitter card in `og/`), deep-zoom tiles in `tiles/<segment>/{ink,scan}.dzi`.
 - Per scroll: `scrolls/<slug>.html`. Share links use `?x=&y=&z=&view=` so a link opens on the same spot.
 - `SITE_URL` in build_site.py is https://jamiejmann.github.io/scroll-gallery/ for absolute share-card URLs.

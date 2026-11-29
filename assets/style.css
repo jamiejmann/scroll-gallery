@@ -169,3 +169,40 @@ details.more summary::before { content:"▸ "; } details.more[open] summary::bef
 .btn.getapp { border-color:rgba(227,178,90,.55); }
 footer .getapp-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 18px; }
 footer a.btn.getapp { color:var(--gold2, #f0c674); text-decoration:none; }
+
+/* Start-here guide */
+.guide-invite { margin: 16px 0 0; color: var(--muted); font-size: 16px; }
+.guide { max-width: 760px; padding-bottom: 10px; }
+.guide-head { padding: 36px 0 8px; }
+.guide-head .kicker { font: 600 14px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.guide-head h1 { font-size: clamp(36px, 7vw, 64px); }
+.guide .lead { font-size: 20px; max-width: 34em; }
+.guide section { padding: 28px 0; }
+.guide section > p { max-width: 40em; }
+.guide .goldnote { margin: 18px 0; }
+.tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.tip-grid .panel h3 { font-size: 24px; }
+.tip-grid .panel p { margin: 0; color: var(--muted); }
+.letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 8px; }
+.letter { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px 18px; text-align: center; }
+.letter .glyph { font-family: "Palatino Linotype", Palatino, "Noto Serif", "Times New Roman", Times, serif; font-size: 58px; line-height: 1; color: var(--gold); font-weight: 600; }
+.letter h3 { font-size: 22px; margin: 8px 0 4px; }
+.letter p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.caution { border-color: #6e2e28; background: linear-gradient(180deg, #2a1412, var(--bg2)); }
+.caution h2 { color: #e8a090; font-size: clamp(28px, 4vw, 40px); }
+.caution p { color: var(--text); }
+.guide .app-note { color: var(--muted); font-size: 15px; margin: 22px auto 0; max-width: 36em; }
+.guide .help p { margin-left: auto; margin-right: auto; }
+@media (max-width: 860px) {
+  .guide-head { padding-top: 24px; }
+  .guide .lead { font-size: 18px; }
+  .tip-grid { grid-template-columns: 1fr; }
+  .letters { grid-template-columns: 1fr 1fr; }
+  .guide-invite { font-size: 15px; }
+  .guide .goldnote { grid-template-columns: 1fr; justify-items: start; gap: 14px; }
+  .guide .goldswatch { width: 56px; height: 56px; }
+}
+@media (max-width: 420px) {
+  .letter .glyph { font-size: 48px; }
+  .letters { gap: 10px; }
+}
