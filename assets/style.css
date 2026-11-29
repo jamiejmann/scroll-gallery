@@ -206,3 +206,21 @@ footer a.btn.getapp { color:var(--gold2, #f0c674); text-decoration:none; }
   .letter .glyph { font-size: 48px; }
   .letters { gap: 10px; }
 }
+
+/* Compare-the-models page */
+.cmp { max-width: 980px; }
+.cmp .muted-h { color: var(--muted); font-weight: 500; }
+.cmp-ids { color: var(--muted); font-size: 13px; margin: -4px 0 14px; word-break: break-word; }
+.cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.cmp-panel { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.cmp-panel img { display: block; width: 100%; height: auto; background: #000; }
+.cmp-panel figcaption { padding: 8px 12px 10px; font-size: 14px; color: var(--muted); }
+.cmp-panel figcaption b { color: var(--gold); font-size: 16px; margin-right: 6px; }
+.cmp-scan figcaption b { color: var(--text); }
+.cmp-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0 6px; color: var(--muted); }
+.cmp-note { color: var(--muted); font-size: 14px; }
+.cmp-models { padding-left: 1.1em; max-width: 40em; }
+.cmp-models li { margin: 0 0 8px; }
+.cmp .caution { margin-top: 18px; }
+.cmp .caution h3 { color: #e8a090; }
+@media (max-width: 760px) { .cmp-grid { grid-template-columns: 1fr; } }

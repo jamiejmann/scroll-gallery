@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a08">
+<title>Compare the models · Ink from 79 AD</title>
+<meta name="description" content="Four community AI models look at the same small patches of Herculaneum scroll. Here is how each one sees them, side by side.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compare the models · Ink from 79 AD">
+<meta property="og:description" content="Four community AI models look at the same small patches of Herculaneum scroll. Here is how each one sees them, side by side.">
+<meta property="og:image" content="https://jamiejmann.github.io/scroll-gallery/og/index.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jamiejmann.github.io/scroll-gallery/compare-models.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare the models · Ink from 79 AD">
+<meta name="twitter:description" content="Four community AI models look at the same small patches of Herculaneum scroll. Here is how each one sees them, side by side.">
+<meta name="twitter:image" content="https://jamiejmann.github.io/scroll-gallery/og/index.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="index.html">← <span>Ink</span> from 79 AD</a>
+<a class="btn small primary" href="index.html#start">Start exploring</a></div>
+<main class="wrap guide cmp">
+  <header class="guide-head">
+    <div class="kicker">Side by side</div>
+    <h1>Compare the <span class="gold">models</span>.</h1>
+    <p class="lead">The bright marks in this gallery come from AI models that guess where ink might be. People in the Vesuvius Challenge community have made several of these models, and each one guesses a little differently. Here is how four of them see the same small patches of scroll.</p>
+  </header>
+
+  <section>
+    <h2>How to read this page</h2>
+    <p>Each patch shows the X-ray scan first, then one picture per model. Brighter means the model thinks ink is more likely there. All four were run the same way, on an ordinary computer, on scrolls that, as far as I can tell, none of them were trained on.</p>
+    <div class="panel caution">
+      <h3>Agreement is not proof</h3>
+      <p style="margin:0">When the models agree, that is interesting, but it doesn't make them right. Three of them are close relatives, so they often agree anyway. When they disagree, that doesn't make one of them wrong. There is no winner here, and I'm not claiming any letters or readings. It's just a look at how each one sees the same patch.</p>
+    </div>
+    <div class="cmp-toggle" role="group" aria-label="Contrast">
+      <span>Contrast:</span>
+      <button class="btn small on" type="button" data-stretch="usual" aria-pressed="true">Usual</button>
+      <button class="btn small" type="button" data-stretch="v4" aria-pressed="false">Gentler (suggested for V4)</button>
+    </div>
+    <p class="cmp-note">Every picture is brightened on its own, in the same way. “Usual” maps the middle score to black and the top 0.5% to white, as the gallery and app do. “Gentler” starts a little higher and stops at the top 1%, as Domenico suggests for Reader V4.</p>
+  </section>
+
+  <section class="cmp-patch" id="patch-1">
+    <h2>Patch 1 <span class="muted-h">· PHerc. 1447</span></h2>
+    <p class="cmp-ids">Segment 20260928183143-w058 · rows 2200–2584, columns 2200–2968 (384 × 768 pixels)</p>
+    <figure class="cmp-panel cmp-scan">
+      <img src="compare/p1-scan.jpg" alt="The X-ray scan of this patch, one layer from the middle" width="768" height="384" loading="lazy">
+      <figcaption><b>The X-ray scan</b> <span>one layer of the papyrus surface, for comparison</span></figcaption>
+    </figure>
+    <div class="cmp-grid">
+      <figure class="cmp-panel">
+        <img src="compare/p1-reader-v3-usual.jpg" data-usual="compare/p1-reader-v3-usual.jpg" data-v4="compare/p1-reader-v3-v4.jpg" alt="Reader V3's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Reader V3</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p1-argus-v3-usual.jpg" data-usual="compare/p1-argus-v3-usual.jpg" data-v4="compare/p1-argus-v3-v4.jpg" alt="Argus V3's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Argus V3</b> <span>by ruiconte (Louis De Puyfontaine)</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p1-scribblepu-usual.jpg" data-usual="compare/p1-scribblepu-usual.jpg" data-v4="compare/p1-scribblepu-v4.jpg" alt="ScribblePU's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>ScribblePU</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p1-reader-v4-usual.jpg" data-usual="compare/p1-reader-v4-usual.jpg" data-v4="compare/p1-reader-v4-v4.jpg" alt="Reader V4's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Reader V4</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="cmp-patch" id="patch-2">
+    <h2>Patch 2 <span class="muted-h">· PHerc. 0841</span></h2>
+    <p class="cmp-ids">Segment 20260220213127-w00 · rows 2816–3200, columns 2176–2944 (384 × 768 pixels)</p>
+    <figure class="cmp-panel cmp-scan">
+      <img src="compare/p3-scan.jpg" alt="The X-ray scan of this patch, one layer from the middle" width="768" height="384" loading="lazy">
+      <figcaption><b>The X-ray scan</b> <span>one layer of the papyrus surface, for comparison</span></figcaption>
+    </figure>
+    <div class="cmp-grid">
+      <figure class="cmp-panel">
+        <img src="compare/p3-reader-v3-usual.jpg" data-usual="compare/p3-reader-v3-usual.jpg" data-v4="compare/p3-reader-v3-v4.jpg" alt="Reader V3's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Reader V3</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p3-argus-v3-usual.jpg" data-usual="compare/p3-argus-v3-usual.jpg" data-v4="compare/p3-argus-v3-v4.jpg" alt="Argus V3's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Argus V3</b> <span>by ruiconte (Louis De Puyfontaine)</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p3-scribblepu-usual.jpg" data-usual="compare/p3-scribblepu-usual.jpg" data-v4="compare/p3-scribblepu-v4.jpg" alt="ScribblePU's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>ScribblePU</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p3-reader-v4-usual.jpg" data-usual="compare/p3-reader-v4-usual.jpg" data-v4="compare/p3-reader-v4-v4.jpg" alt="Reader V4's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Reader V4</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="cmp-patch" id="patch-3">
+    <h2>Patch 3 <span class="muted-h">· PHerc. 0211</span></h2>
+    <p class="cmp-ids">Segment 20261028201525-crop1711-lines123-v9 · rows 768–1152, columns 4608–5376 (384 × 768 pixels)</p>
+    <figure class="cmp-panel cmp-scan">
+      <img src="compare/p5-scan.jpg" alt="The X-ray scan of this patch, one layer from the middle" width="768" height="384" loading="lazy">
+      <figcaption><b>The X-ray scan</b> <span>one layer of the papyrus surface, for comparison</span></figcaption>
+    </figure>
+    <div class="cmp-grid">
+      <figure class="cmp-panel">
+        <img src="compare/p5-reader-v3-usual.jpg" data-usual="compare/p5-reader-v3-usual.jpg" data-v4="compare/p5-reader-v3-v4.jpg" alt="Reader V3's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Reader V3</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p5-argus-v3-usual.jpg" data-usual="compare/p5-argus-v3-usual.jpg" data-v4="compare/p5-argus-v3-v4.jpg" alt="Argus V3's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Argus V3</b> <span>by ruiconte (Louis De Puyfontaine)</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p5-scribblepu-usual.jpg" data-usual="compare/p5-scribblepu-usual.jpg" data-v4="compare/p5-scribblepu-v4.jpg" alt="ScribblePU's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>ScribblePU</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+      <figure class="cmp-panel">
+        <img src="compare/p5-reader-v4-usual.jpg" data-usual="compare/p5-reader-v4-usual.jpg" data-v4="compare/p5-reader-v4-v4.jpg" alt="Reader V4's ink guesses for this patch, shown in greyscale" width="768" height="384" loading="lazy">
+        <figcaption><b>Reader V4</b> <span>by Domenico Russo</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>The four models</h2>
+    <ul class="cmp-models">
+      <li><b>Reader V3</b> by Domenico Russo. The model behind most of the gold in this gallery.</li>
+      <li><b>Argus V3</b> by ruiconte (Louis De Puyfontaine). A retuned version of Reader V3.</li>
+      <li><b>ScribblePU</b> by Domenico Russo. Reader V3 retuned using thin hand-drawn lines.</li>
+      <li><b>Reader V4</b> by Domenico Russo. A newer model, trained afresh. Its scores sit lower, so it can look dimmer.</li>
+    </ul>
+    <p>All four are built on the Vesuvius Challenge team's open ink network, and all four are freely shared. Thank you to their makers.</p>
+    <p class="app-note">All four models are also in the <a href="https://github.com/jamiejmann/vesuvius-cpu-reader/releases/latest">free Windows app</a>, if you'd like to try them yourself. No graphics card needed.</p>
+    <div class="btnrow" style="margin-top:22px;justify-content:center">
+      <a class="btn" href="index.html#start">Explore the gallery →</a>
+      <a class="btn" href="start-here.html">How to look at these scrolls</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h3>Thank you</h3>
+      <p style="margin-bottom:0"><b>Domenico Russo</b> made Reader V3, Reader V4 and ScribblePU. <b>ruiconte (Louis De Puyfontaine)</b> made Argus V3. The <b>Vesuvius Challenge</b> team (<a href="https://x.com/scrollprize">@scrollprize</a>) and many volunteers scan, trace and openly publish the scrolls, and built the ink network these models share. Community members like <b>Ahggggg</b> have helped people get started. If I've shown anything unfairly, I'd be glad to hear it and fix it.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap guide">
+<p>Made by Jamie Manning, a history lover learning about AI.
+Scroll scans: <a href="https://scrollprize.org">Vesuvius Challenge</a>,
+<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>:
+free for non-commercial use with credit. Pictures on this page come from that data and carry the same terms. Please cite
+<i>Vesuvius Challenge – CT Scans of Herculaneum Papyri</i>.</p>
+<p>Models: Reader V3, Reader V4 and ScribblePU by Domenico Russo; Argus V3 by ruiconte (Louis De Puyfontaine). Each is shared under its makers' own licence. This is a personal project, not an official Vesuvius Challenge site.</p>
+<p><a href="index.html">Back to the gallery</a> · <a href="start-here.html">How to look at these scrolls</a>.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.cmp-toggle button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-stretch');
+    document.querySelectorAll('.cmp-toggle button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+    document.querySelectorAll('img[data-usual]').forEach(function(i){i.src=i.getAttribute('data-'+k);});
+  });
+});
+</script>
+<script data-goatcounter="https://scrollgallery.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
