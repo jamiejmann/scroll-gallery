@@ -1,0 +1,1142 @@
+{
+ "argus-v1": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.8633429440663171,
+  "pr_auc": 0.6887712321416717,
+  "fa_at_80_recall": 0.21328573360114292,
+  "dice_cv": 0.5411969603167583,
+  "iou_cv": 0.37098699796668344,
+  "f05_cv": 0.6179279102229589,
+  "f05_thresholds": [
+   179,
+   211
+  ],
+  "cldice_cv": 0.6249775169789992,
+  "centerline_precision_cv": 0.5469396055039653,
+  "centerline_recall_cv": 0.7289906625166741,
+  "cldice_thresholds": [
+   168,
+   160
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 114.14,
+   "infer_s": 107.72,
+   "cpu_user_s": 241.7,
+   "cpu_sys_s": 148.3,
+   "peak_rss_mb": 2487.6,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 6184,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/argus-v1.pth",
+   "wall_s_per_cm2": 31.514402771905964,
+   "cpu_s_per_cm2": 107.68019170355113
+  },
+  "roc_auc_ci95": [
+   0.8166854577614242,
+   0.9030944598434761
+  ],
+  "pr_auc_ci95": [
+   0.5855880513735209,
+   0.7698868929381555
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.05286417176772451,
+   "d_roc_auc_ci95": [
+    -0.07842896016050861,
+    -0.028018834027031876
+   ],
+   "d_pr_auc": -0.12626223761803423,
+   "d_pr_auc_ci95": [
+    -0.17855136802831956,
+    -0.08044126585109948
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "ruiconte / Louis De Puyfontaine",
+   "licence": "MIT",
+   "source": "hf ruiconte/argus-v1",
+   "evidence": "card: \"No Argus training run ever saw this scroll\" (0841)",
+   "sha256": "858b300d6e9d73d148a8790cda92d5bbd38fad15b3d6709c7c3f2dfd94fe4918",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.8656397509551185
+ },
+ "argus-v2": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9259028362624372,
+  "pr_auc": 0.8219990294500659,
+  "fa_at_80_recall": 0.10762719733363307,
+  "dice_cv": 0.7105867174480716,
+  "iou_cv": 0.551093064623719,
+  "f05_cv": 0.7839666147868315,
+  "f05_thresholds": [
+   200,
+   187
+  ],
+  "cldice_cv": 0.7113014550689795,
+  "centerline_precision_cv": 0.6661598009400055,
+  "centerline_recall_cv": 0.7630057803468208,
+  "cldice_thresholds": [
+   144,
+   192
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 116.18,
+   "infer_s": 111.4,
+   "cpu_user_s": 243.1,
+   "cpu_sys_s": 132.4,
+   "peak_rss_mb": 2442.5,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 6809,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/argus-v2.pth",
+   "wall_s_per_cm2": 32.07765300543223,
+   "cpu_s_per_cm2": 103.67669739662422
+  },
+  "roc_auc_ci95": [
+   0.8928013895760355,
+   0.9549227742779729
+  ],
+  "pr_auc_ci95": [
+   0.7538462220098535,
+   0.8770692455586504
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": 0.009695720428395616,
+   "d_roc_auc_ci95": [
+    -0.003420238529290134,
+    0.025261204165714493
+   ],
+   "d_pr_auc": 0.006965559690359946,
+   "d_pr_auc_ci95": [
+    -0.0102608006366048,
+    0.029390511468654557
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "ruiconte / Louis De Puyfontaine",
+   "licence": "MIT",
+   "source": "hf ruiconte/argus-v2",
+   "evidence": "card: 0841 + 1447 \"no model here was trained on\"",
+   "sha256": "659130f7fb6f67929f5dfd5a997d4e4bbbf49024bb818176bee846bca82de6fd",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9199202310246245
+ },
+ "argus-v3": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.935256156030976,
+  "pr_auc": 0.8388622122494982,
+  "fa_at_80_recall": 0.08403747379326859,
+  "dice_cv": 0.6962282735423004,
+  "iou_cv": 0.5340108697048733,
+  "f05_cv": 0.7851392042556569,
+  "f05_thresholds": [
+   193,
+   209
+  ],
+  "cldice_cv": 0.7787380562148163,
+  "centerline_precision_cv": 0.7300603217158177,
+  "centerline_recall_cv": 0.834370831480658,
+  "cldice_thresholds": [
+   144,
+   152
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 84.11,
+   "infer_s": 79.36,
+   "cpu_user_s": 194.2,
+   "cpu_sys_s": 102.5,
+   "peak_rss_mb": 1623.9,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9869,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": null,
+   "wall_s_per_cm2": 23.223028010732527,
+   "cpu_s_per_cm2": 81.91977661139389
+  },
+  "roc_auc_ci95": [
+   0.9057326578505734,
+   0.961634978305867
+  ],
+  "pr_auc_ci95": [
+   0.7785587703764736,
+   0.8884121078410956
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": 0.01904904019693443,
+   "d_roc_auc_ci95": [
+    0.0038820411846728496,
+    0.0374375155193981
+   ],
+   "d_pr_auc": 0.023828742489792276,
+   "d_pr_auc_ci95": [
+    -0.001617340642704984,
+    0.05587335509803185
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "ruiconte / Louis De Puyfontaine",
+   "licence": "MIT",
+   "source": "hf ruiconte/argus-v3",
+   "evidence": "card: \"Never used for training or selection: PHerc0841 and PHerc1447\"",
+   "sha256": "2d887d2bffaadcefae1507bea269e04e1e79c47a6320cce6071d701b4089bbe3",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9285430895731704
+ },
+ "argus-v3-ik-clean": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9306839335557877,
+  "pr_auc": 0.8309725756688825,
+  "fa_at_80_recall": 0.09695391036198277,
+  "dice_cv": 0.7082763144043985,
+  "iou_cv": 0.5483187482761215,
+  "f05_cv": 0.7779354143735642,
+  "f05_thresholds": [
+   207,
+   175
+  ],
+  "cldice_cv": 0.7483006399480056,
+  "centerline_precision_cv": 0.7557507319113341,
+  "centerline_recall_cv": 0.7409959982214317,
+  "cldice_thresholds": [
+   192,
+   176
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 94.63,
+   "infer_s": 90.34,
+   "cpu_user_s": 231.5,
+   "cpu_sys_s": 127.4,
+   "peak_rss_mb": 2407.1,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8599,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/argus-v3-ik-clean.pth",
+   "wall_s_per_cm2": 26.127632156171902,
+   "cpu_s_per_cm2": 99.09338667283204
+  },
+  "roc_auc_ci95": [
+   0.8998004333310837,
+   0.9567281314227534
+  ],
+  "pr_auc_ci95": [
+   0.7595492803767449,
+   0.8862528962404769
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": 0.014476817721746138,
+   "d_roc_auc_ci95": [
+    0.004548892493487783,
+    0.026219692325527687
+   ],
+   "d_pr_auc": 0.015939105909176576,
+   "d_pr_auc_ci95": [
+    -0.0026992159659725867,
+    0.04101467737913501
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "l1t-w1n",
+   "licence": "MIT",
+   "source": "hf l1t-w1n/argus-v3-ik-clean",
+   "evidence": "card: \"Never read in training: PHerc0841, PHerc1447\"",
+   "sha256": "6d1d0ebe25a4aabad7f434adb5cdc732fd1b1673c763e07a6969229e83617c60",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9240698548016832
+ },
+ "ink9-s42-75k": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.7459723349390165,
+  "pr_auc": 0.5478982784094831,
+  "fa_at_80_recall": 0.4979596624035421,
+  "dice_cv": 0.41950602430612643,
+  "iou_cv": 0.26542715806427136,
+  "f05_cv": 0.5403094572092251,
+  "f05_thresholds": [
+   139,
+   149
+  ],
+  "cldice_cv": 0.4186964348004143,
+  "centerline_precision_cv": 0.3450814470065581,
+  "centerline_recall_cv": 0.53223654957759,
+  "cldice_thresholds": [
+   104,
+   128
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 133.66,
+   "infer_s": 129.07,
+   "cpu_user_s": 233.3,
+   "cpu_sys_s": 105.5,
+   "peak_rss_mb": 1615.4,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9430,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/ink9-s42-75k.pth",
+   "wall_s_per_cm2": 36.90393441819652,
+   "cpu_s_per_cm2": 93.54371525426441
+  },
+  "roc_auc_ci95": [
+   0.6906896423662046,
+   0.8062046382973962
+  ],
+  "pr_auc_ci95": [
+   0.41913949474063555,
+   0.6521434241331515
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.17023478089502508,
+   "d_roc_auc_ci95": [
+    -0.2239537419991974,
+    -0.11984913796361449
+   ],
+   "d_pr_auc": -0.2671351913502228,
+   "d_pr_auc_ci95": [
+    -0.3567498333713575,
+    -0.19175811426891345
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Vesuvius Challenge team",
+   "licence": "MIT",
+   "source": "hf scrollprize/ink_9um @7109667e seed42 step 75k",
+   "evidence": "ink_9um corpus: 0139,0814,1667,Paris4 (29 segments)",
+   "sha256": "e635558ae6a1a807a7e5ec1e83adfd45bc3c0ac53883ea43f1d4e085d62a9cab",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.7489948035117625
+ },
+ "ink9-s43-75k": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.7806198003667199,
+  "pr_auc": 0.5674431910742814,
+  "fa_at_80_recall": 0.4026315060705134,
+  "dice_cv": 0.4468349825378347,
+  "iou_cv": 0.2876931797420679,
+  "f05_cv": 0.5412825681329616,
+  "f05_thresholds": [
+   132,
+   149
+  ],
+  "cldice_cv": 0.4965995476992892,
+  "centerline_precision_cv": 0.4052273510161902,
+  "centerline_recall_cv": 0.6411738550466874,
+  "cldice_thresholds": [
+   112,
+   104
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 105.16,
+   "infer_s": 100.52,
+   "cpu_user_s": 211.1,
+   "cpu_sys_s": 99.5,
+   "peak_rss_mb": 1612.8,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9969,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/ink9-s43-75k.pth",
+   "wall_s_per_cm2": 29.034997332167784,
+   "cpu_s_per_cm2": 85.75760908493072
+  },
+  "roc_auc_ci95": [
+   0.7121910393817897,
+   0.8389151500157456
+  ],
+  "pr_auc_ci95": [
+   0.4265184863187761,
+   0.6796188017850625
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.13558731546732172,
+   "d_roc_auc_ci95": [
+    -0.19912693406703716,
+    -0.08508265829630665
+   ],
+   "d_pr_auc": -0.2475902786854245,
+   "d_pr_auc_ci95": [
+    -0.35707687645171243,
+    -0.16423820791540614
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Vesuvius Challenge team",
+   "licence": "MIT",
+   "source": "hf scrollprize/ink_9um @7109667e seed43 step 75k",
+   "evidence": "ink_9um corpus: 0139,0814,1667,Paris4",
+   "sha256": "2aeaa85a35ef28d7bc7bf3e848c4a6a91385e9132710927fdba41133c4ecb28f",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.7733819623531831
+ },
+ "jeff-sub8-reader": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9432323263738843,
+  "pr_auc": 0.8936304893881657,
+  "fa_at_80_recall": 0.05012632988471482,
+  "dice_cv": 0.7653184439266921,
+  "iou_cv": 0.6198508758490373,
+  "f05_cv": 0.823981148765756,
+  "f05_thresholds": [
+   96,
+   126
+  ],
+  "cldice_cv": 0.8036157256771056,
+  "centerline_precision_cv": 0.7394704105207037,
+  "centerline_recall_cv": 0.8799466429524233,
+  "cldice_thresholds": [
+   104,
+   136
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 128.19,
+   "infer_s": 122.54,
+   "cpu_user_s": 266.6,
+   "cpu_sys_s": 142.4,
+   "peak_rss_mb": 2388.4,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8939,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/jeff-sub8-reader.pth",
+   "wall_s_per_cm2": 35.39365070379031,
+   "cpu_s_per_cm2": 112.92614976090361
+  },
+  "roc_auc_ci95": [
+   0.9118366892344442,
+   0.9670140262969713
+  ],
+  "pr_auc_ci95": [
+   0.8326931278381406,
+   0.9377021884119356
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": 0.027025210539842748,
+   "d_roc_auc_ci95": [
+    -0.0015500759874165243,
+    0.06018702425615992
+   ],
+   "d_pr_auc": 0.07859701962845977,
+   "d_pr_auc_ci95": [
+    0.02726302085288967,
+    0.14143076215195524
+   ]
+  },
+  "provenance": {
+   "status": "leaked",
+   "author": "jeff (jeffchen), re-hosted by pscamillo",
+   "licence": "MIT on MIT base",
+   "source": "hf pscamillo/jeff-0846a-submission-8 readerv3_001000.pth",
+   "evidence": "LEAKED: stored config samples 0841 segments 20260220213127 (w00) + 20260221022814 (ag405), and 1447",
+   "sha256": "7b78270ef9a64fd2179f53a38cd3c507f71e79212e5641353a0b76cef71ec1e9",
+   "stored_config_mentions_0841": true
+  },
+  "roc_auc_plain_resize_labels": 0.9328695110814037
+ },
+ "reader-v2": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.8769156024721855,
+  "pr_auc": 0.7502917627874874,
+  "fa_at_80_recall": 0.21277178029840244,
+  "dice_cv": 0.6379357436479729,
+  "iou_cv": 0.4683595070298193,
+  "f05_cv": 0.7344526620314519,
+  "f05_thresholds": [
+   115,
+   120
+  ],
+  "cldice_cv": 0.6591829473252715,
+  "centerline_precision_cv": 0.7400250492037932,
+  "centerline_recall_cv": 0.5942641173855047,
+  "cldice_thresholds": [
+   120,
+   120
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 139.71,
+   "infer_s": 133.71,
+   "cpu_user_s": 237.4,
+   "cpu_sys_s": 118.5,
+   "peak_rss_mb": 1610.0,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9788,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/reader-v2.pth",
+   "wall_s_per_cm2": 38.57435790487982,
+   "cpu_s_per_cm2": 98.26507750588165
+  },
+  "roc_auc_ci95": [
+   0.8306809258730541,
+   0.9181815732209637
+  ],
+  "pr_auc_ci95": [
+   0.6583593283164304,
+   0.8196159234940331
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.0392915133618561,
+   "d_roc_auc_ci95": [
+    -0.06544893301399368,
+    -0.01864332894672855
+   ],
+   "d_pr_auc": -0.06474170697221848,
+   "d_pr_auc_ci95": [
+    -0.10035146406257633,
+    -0.029894729695608295
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Domenico Russo",
+   "licence": "MIT",
+   "source": "hf domenicor046/reader-v2 @72633d8a",
+   "evidence": "train list (inkbench public_training_sets): 0139,1667,Paris4,0814,0009B,0500P2,0343P,0172",
+   "sha256": "654ec5acec2b6c4788d9cb326e2f0b8c2c730584949a934ef775db7f6ab5d3a6",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.8768315629004467
+ },
+ "reader-v3": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9162071158340416,
+  "pr_auc": 0.8150334697597059,
+  "fa_at_80_recall": 0.13499785784915022,
+  "dice_cv": 0.6911335574205052,
+  "iou_cv": 0.5280397869002045,
+  "f05_cv": 0.785624787035449,
+  "f05_thresholds": [
+   139,
+   139
+  ],
+  "cldice_cv": 0.7333705759995666,
+  "centerline_precision_cv": 0.7888349514563107,
+  "centerline_recall_cv": 0.6851934192974656,
+  "cldice_thresholds": [
+   144,
+   128
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 109.65,
+   "infer_s": 104.92,
+   "cpu_user_s": 250.1,
+   "cpu_sys_s": 136.6,
+   "peak_rss_mb": 2433.7,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8854,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": null,
+   "wall_s_per_cm2": 30.274700052036877,
+   "cpu_s_per_cm2": 106.7690516199057
+  },
+  "roc_auc_ci95": [
+   0.8812003476710988,
+   0.9475529800790651
+  ],
+  "pr_auc_ci95": [
+   0.7400279896290984,
+   0.8724671091986848
+  ],
+  "provenance": {
+   "status": "held-out",
+   "author": "Domenico Russo",
+   "licence": "MIT",
+   "source": "hf domenicor046/reader-v3",
+   "evidence": "same corpus as Reader v2; card: 0841 never seen",
+   "sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9174932697341363
+ },
+ "reader-v4": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9009357765324981,
+  "pr_auc": 0.7732903312026693,
+  "fa_at_80_recall": 0.1737862638445662,
+  "dice_cv": 0.6228654051855581,
+  "iou_cv": 0.4522908708639945,
+  "f05_cv": 0.7440556961981968,
+  "f05_thresholds": [
+   127,
+   134
+  ],
+  "cldice_cv": 0.7090982116065812,
+  "centerline_precision_cv": 0.7020221585186333,
+  "centerline_recall_cv": 0.7163183637172077,
+  "cldice_thresholds": [
+   112,
+   112
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 98.15,
+   "infer_s": 94.18,
+   "cpu_user_s": 227.5,
+   "cpu_sys_s": 129.5,
+   "peak_rss_mb": 2399.8,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8533,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": null,
+   "wall_s_per_cm2": 27.099514912060368,
+   "cpu_s_per_cm2": 98.5687908670968
+  },
+  "roc_auc_ci95": [
+   0.8638123978829483,
+   0.9342454681089049
+  ],
+  "pr_auc_ci95": [
+   0.6870252845630032,
+   0.8387191475659475
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.015271339301543452,
+   "d_roc_auc_ci95": [
+    -0.03598627808034448,
+    0.0025726155950785666
+   ],
+   "d_pr_auc": -0.041743138557036596,
+   "d_pr_auc_ci95": [
+    -0.07017988797728499,
+    -0.01580443559862926
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Domenico Russo",
+   "licence": "MIT",
+   "source": "hf domenicor046/reader-v4",
+   "evidence": "config datasets 0139,1667,Paris4,0814,0009B,0343P,0500P2,0172",
+   "sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9027417885765354
+ },
+ "rectina-m1": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9085518583244083,
+  "pr_auc": 0.7805199553007514,
+  "fa_at_80_recall": 0.14410403522575663,
+  "dice_cv": 0.6523835376950997,
+  "iou_cv": 0.48410178707619334,
+  "f05_cv": 0.7472308198931986,
+  "f05_thresholds": [
+   171,
+   173
+  ],
+  "cldice_cv": 0.70935720204817,
+  "centerline_precision_cv": 0.6713789682539683,
+  "centerline_recall_cv": 0.7518897287683415,
+  "cldice_thresholds": [
+   152,
+   144
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 111.13,
+   "infer_s": 106.49,
+   "cpu_user_s": 213.7,
+   "cpu_sys_s": 105.5,
+   "peak_rss_mb": 1622.5,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9521,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/rectina-m1.pth",
+   "wall_s_per_cm2": 30.683332574399067,
+   "cpu_s_per_cm2": 88.13209536352184
+  },
+  "roc_auc_ci95": [
+   0.8728541866774516,
+   0.9388497956092251
+  ],
+  "pr_auc_ci95": [
+   0.70112746132415,
+   0.8387910347717901
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.007655257509633251,
+   "d_roc_auc_ci95": [
+    -0.028570457825947807,
+    0.012892475318231823
+   ],
+   "d_pr_auc": -0.034513514458954564,
+   "d_pr_auc_ci95": [
+    -0.06966429443879457,
+    -0.0015284750987148935
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Giovanni Pellerano (evilaliv3)",
+   "licence": "CC BY-NC 4.0",
+   "source": "hf evilaliv3/rectina m1",
+   "evidence": "card: 8 training scrolls; 0841 = control unit, never trained",
+   "sha256": "3a84f453314f4e2ced3dcc72cd3e3dbda9426be3a801e2bb7b3b0915f255e875",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.906844119045705
+ },
+ "rectina-m2": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9315378324054642,
+  "pr_auc": 0.8075634951106853,
+  "fa_at_80_recall": 0.10156645799022267,
+  "dice_cv": 0.6845017908040498,
+  "iou_cv": 0.5203365432343889,
+  "f05_cv": 0.7564154277661402,
+  "f05_thresholds": [
+   179,
+   188
+  ],
+  "cldice_cv": 0.7212906378518228,
+  "centerline_precision_cv": 0.6243139691415553,
+  "centerline_recall_cv": 0.8539350822587817,
+  "cldice_thresholds": [
+   136,
+   160
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 115.65,
+   "infer_s": 111.12,
+   "cpu_user_s": 262.7,
+   "cpu_sys_s": 141.2,
+   "peak_rss_mb": 2427.1,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8398,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/rectina-m2.pth",
+   "wall_s_per_cm2": 31.93131838593766,
+   "cpu_s_per_cm2": 111.51802417708794
+  },
+  "roc_auc_ci95": [
+   0.9018855082110416,
+   0.9575379195042274
+  ],
+  "pr_auc_ci95": [
+   0.7434474767093201,
+   0.8565178790905831
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": 0.015330716571422598,
+   "d_roc_auc_ci95": [
+    -0.004116820667403636,
+    0.03870005616899349
+   ],
+   "d_pr_auc": -0.007469974649020661,
+   "d_pr_auc_ci95": [
+    -0.04006410845553106,
+    0.031239144580728913
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Giovanni Pellerano (evilaliv3)",
+   "licence": "CC BY-NC 4.0",
+   "source": "hf evilaliv3/rectina m2",
+   "evidence": "card: same; 0841 control",
+   "sha256": "dc39d5fa8fefe86455f92a415e03fb27d022b95299eea60fe175334774670386",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9301514389207666
+ },
+ "rectina-m3": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9006528848303952,
+  "pr_auc": 0.7983907829668389,
+  "fa_at_80_recall": 0.14765528150142782,
+  "dice_cv": 0.6677996055007254,
+  "iou_cv": 0.5012756401049759,
+  "f05_cv": 0.7770649636850726,
+  "f05_thresholds": [
+   137,
+   135
+  ],
+  "cldice_cv": 0.6986122155811508,
+  "centerline_precision_cv": 0.7050326188257223,
+  "centerline_recall_cv": 0.6923076923076923,
+  "cldice_thresholds": [
+   136,
+   112
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 126.16,
+   "infer_s": 121.47,
+   "cpu_user_s": 220.0,
+   "cpu_sys_s": 102.1,
+   "peak_rss_mb": 1639.1,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9486,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/rectina-m3.pth",
+   "wall_s_per_cm2": 34.83316150082054,
+   "cpu_s_per_cm2": 88.93279422490723
+  },
+  "roc_auc_ci95": [
+   0.8657528077484712,
+   0.9338271881203495
+  ],
+  "pr_auc_ci95": [
+   0.7255450982039768,
+   0.8562654021062917
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.01555423100364639,
+   "d_roc_auc_ci95": [
+    -0.03292192754269936,
+    -0.0013852032903442194
+   ],
+   "d_pr_auc": -0.016642686792867067,
+   "d_pr_auc_ci95": [
+    -0.04045742604693404,
+    0.009749599407869503
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Giovanni Pellerano (evilaliv3)",
+   "licence": "CC BY-NC 4.0",
+   "source": "hf evilaliv3/rectina m3",
+   "evidence": "card: 87 segments, 8 scrolls; 0841 control",
+   "sha256": "b3346d9dd5e2dea0c770ac7de17ed85adddc73bd77a9f32ee3850424ebdc99c9",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.8986783953222868
+ },
+ "rectina-m4": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.9359129834959975,
+  "pr_auc": 0.84543429321173,
+  "fa_at_80_recall": 0.08248176728259612,
+  "dice_cv": 0.722349974283676,
+  "iou_cv": 0.5653738971896354,
+  "f05_cv": 0.8083809209759198,
+  "f05_thresholds": [
+   139,
+   139
+  ],
+  "cldice_cv": 0.7239838907800846,
+  "centerline_precision_cv": 0.6848216754216201,
+  "centerline_recall_cv": 0.7678968430413518,
+  "cldice_thresholds": [
+   104,
+   144
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 98.67,
+   "infer_s": 93.76,
+   "cpu_user_s": 229.5,
+   "cpu_sys_s": 130.2,
+   "peak_rss_mb": 2430.1,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8698,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/rectina-m4.pth",
+   "wall_s_per_cm2": 27.243088500998436,
+   "cpu_s_per_cm2": 99.31426911735215
+  },
+  "roc_auc_ci95": [
+   0.9091989453841399,
+   0.9597674538095403
+  ],
+  "pr_auc_ci95": [
+   0.7846608273022608,
+   0.8951649583498386
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": 0.019705867661955923,
+   "d_roc_auc_ci95": [
+    0.005756477413554259,
+    0.03741400583306609
+   ],
+   "d_pr_auc": 0.030400823452024106,
+   "d_pr_auc_ci95": [
+    0.008609325867504554,
+    0.06186665364881383
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Giovanni Pellerano (evilaliv3)",
+   "licence": "CC BY-NC 4.0",
+   "source": "hf evilaliv3/rectina m4",
+   "evidence": "card: 87 segments, 8 scrolls; 0841 control",
+   "sha256": "15e3814db216149d27dcbf0316999d9773c0a51d0dc24a3b561b07a4ad6f4e72",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.928862028013576
+ },
+ "scribblepu": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.904105519391317,
+  "pr_auc": 0.7957877706616915,
+  "fa_at_80_recall": 0.15474474195634574,
+  "dice_cv": 0.6683995204454168,
+  "iou_cv": 0.5019519973956412,
+  "f05_cv": 0.7604056298088593,
+  "f05_thresholds": [
+   138,
+   128
+  ],
+  "cldice_cv": 0.7254752496098655,
+  "centerline_precision_cv": 0.7814710986517154,
+  "centerline_recall_cv": 0.6769675411293908,
+  "cldice_thresholds": [
+   144,
+   136
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 92.14,
+   "infer_s": 87.88,
+   "cpu_user_s": 229.1,
+   "cpu_sys_s": 129.0,
+   "peak_rss_mb": 2419.7,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 8721,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": null,
+   "wall_s_per_cm2": 25.440135547603077,
+   "cpu_s_per_cm2": 98.87250422831195
+  },
+  "roc_auc_ci95": [
+   0.866468010382022,
+   0.9373739171817992
+  ],
+  "pr_auc_ci95": [
+   0.7127021532372866,
+   0.8576421141234912
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.012101596442724571,
+   "d_roc_auc_ci95": [
+    -0.021169894991333253,
+    -0.005398850366644248
+   ],
+   "d_pr_auc": -0.019245699098014435,
+   "d_pr_auc_ci95": [
+    -0.038362541919289846,
+    -0.004264954581059328
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "Domenico Russo",
+   "licence": "MIT",
+   "source": "hf domenicor046/scribble-pu (reader-pu-deconly-soup50)",
+   "evidence": "Reader V3 retune, same corpus; no 0841 in config",
+   "sha256": "5a966b29ec5ff8eabc23315ac2bffa56525c575537f1b4dc807801ded569130b",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.9035330687060964
+ },
+ "tequila-prod-s42": {
+  "roi": [
+   384,
+   3456,
+   2624,
+   3968
+  ],
+  "n_pos": 354819,
+  "n_neg": 1227738,
+  "roc_auc": 0.7594449758595205,
+  "pr_auc": 0.5686478796524334,
+  "fa_at_80_recall": 0.48591311827116207,
+  "dice_cv": 0.4822945035059941,
+  "iou_cv": 0.3177787157127153,
+  "f05_cv": 0.581409249042139,
+  "f05_thresholds": [
+   142,
+   144
+  ],
+  "cldice_cv": 0.5062986970327993,
+  "centerline_precision_cv": 0.49531032347933757,
+  "centerline_recall_cv": 0.5177856825255669,
+  "cldice_thresholds": [
+   128,
+   136
+  ],
+  "runtime": {
+   "threads": 6,
+   "batch": 2,
+   "wall_s": 105.13,
+   "infer_s": 100.07,
+   "cpu_user_s": 211.3,
+   "cpu_sys_s": 104.4,
+   "peak_rss_mb": 1630.1,
+   "cm2": 3.6218360483020797,
+   "min_mem_available_mb": 9794,
+   "paused_for_memory_s": 0.0,
+   "checkpoint": "data/ckpt_extra/tequila-prod-s42.pth",
+   "wall_s_per_cm2": 29.02671424049828,
+   "cpu_s_per_cm2": 87.1657346687464
+  },
+  "roc_auc_ci95": [
+   0.6987544185203208,
+   0.8080645664266605
+  ],
+  "pr_auc_ci95": [
+   0.4373905013536155,
+   0.6588552857453239
+  ],
+  "paired_vs_reader-v3": {
+   "d_roc_auc": -0.15676213997452104,
+   "d_roc_auc_ci95": [
+    -0.19979472659875455,
+    -0.11951571667868545
+   ],
+   "d_pr_auc": -0.24638559010727257,
+   "d_pr_auc_ci95": [
+    -0.32841359933688186,
+    -0.18185961374149867
+   ]
+  },
+  "provenance": {
+   "status": "held-out",
+   "author": "TequilaYuen",
+   "licence": "CC BY-NC 4.0",
+   "source": "hf TequilaYuen/vesuvius-ink-9um-cross-scroll production/four_scrolls_scan_transfer_seed42",
+   "evidence": "card: trained on 1667,Paris4,0814,0139; 0841 \"none of these models saw\"",
+   "sha256": "87ad4b751bc914ed8ae22aae1d81ad214712300ec0d0f8966f23d9a80b175364",
+   "stored_config_mentions_0841": false
+  },
+  "roc_auc_plain_resize_labels": 0.7573859292731814
+ }
+}

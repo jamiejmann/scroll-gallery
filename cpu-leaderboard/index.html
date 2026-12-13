@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a08">
+<title>Which ink model should you run on a normal CPU? A 16-checkpoint test on PHerc. 0841</title>
+<meta name="description" content="16 open-source Vesuvius Challenge ink models, all run on an ordinary CPU with no graphics card, scored against the team's own human ink labels on PHerc. 0841.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which ink model should you run on a normal CPU?">
+<meta property="og:description" content="16 open-source models that read 2,000-year-old burned scrolls, tested on a regular computer with no GPU. Honest limits included.">
+<meta property="og:url" content="https://jamiejmann.github.io/scroll-gallery/cpu-leaderboard/">
+<meta property="og:image" content="https://jamiejmann.github.io/scroll-gallery/cpu-leaderboard/fig_panel_w00.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jamiejmann.github.io/scroll-gallery/cpu-leaderboard/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family:"Cormorant"; src:url(assets/fonts/cormorant-normal.woff2) format("woff2"); font-weight:500 700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Cormorant"; src:url(assets/fonts/cormorant-italic.woff2) format("woff2"); font-weight:500; font-style:italic; font-display:swap; }
+:root { --bg:#0c0a08; --bg2:#15110d; --card:#1b1611; --line:#3a2f22; --text:#efe4cc; --muted:#b5a68a; --gold:#e3b25a; --gold2:#f6d48b; --goldglow:rgba(227,178,90,.35); --red:#ff8a7a;
+  --serif:"Cormorant","Cormorant Garamond",Garamond,"Times New Roman",serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:radial-gradient(1200px 600px at 50% -200px,#2a1f12 0%,var(--bg) 60%) fixed,var(--bg); color:var(--text); font-family:var(--sans); font-size:17px; line-height:1.6; }
+a { color:var(--gold2); }
+h1,h2,h3 { font-family:var(--serif); font-weight:600; letter-spacing:.01em; line-height:1.12; margin:0 0 .4em; }
+h1 { font-size:clamp(36px,6.4vw,64px); } h2 { font-size:clamp(28px,4.4vw,42px); } h3 { font-size:26px; }
+.gold { color:var(--gold); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+.topbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 18px; background:rgba(12,10,8,.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.brand { font-family:var(--serif); font-size:22px; color:var(--text); text-decoration:none; white-space:nowrap; } .brand span { color:var(--gold); }
+.btnrow { display:flex; flex-wrap:wrap; gap:10px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:8px 16px; border-radius:999px; font:600 15px var(--sans); text-decoration:none; border:1.5px solid var(--gold); color:var(--gold2); background:transparent; }
+.btn:hover { background:rgba(227,178,90,.1); }
+.btn.primary { background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1206; border-color:transparent; box-shadow:0 6px 28px var(--goldglow); }
+.kicker { font:600 14px var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.hero { padding:44px 0 10px; } .hero p.lead { font-size:20px; max-width:40em; }
+section { padding:38px 0; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.panel { background:linear-gradient(180deg,var(--card),var(--bg2)); border:1px solid var(--line); border-radius:16px; padding:22px; }
+.panel .num { font-family:var(--serif); font-size:42px; color:var(--gold); line-height:1; }
+.panel p { margin:.4em 0 0; color:var(--text); } .panel small { color:var(--muted); }
+figure { margin:0; } figure img { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); background:#fff; display:block; }
+figcaption, .caption { font-size:14px; color:var(--muted); margin-top:10px; }
+.muted { color:var(--muted); } .lede { max-width:46em; }
+.tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+table { border-collapse:collapse; width:100%; min-width:980px; font-size:15px; }
+th,td { padding:9px 12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { position:sticky; top:0; background:#241c13; color:var(--gold2); font:600 13px var(--sans); letter-spacing:.04em; cursor:pointer; user-select:none; white-space:nowrap; text-align:right; }
+thead th:nth-child(2) { text-align:left; } tbody th { text-align:left; font-weight:600; }
+tbody th small { display:block; color:var(--muted); font-weight:400; font-size:12.5px; }
+td small { color:var(--muted); font-size:12.5px; }
+tbody tr:hover { background:rgba(227,178,90,.07); } tr.leaked td, tr.leaked th { color:var(--red); }
+thead th.sorted::after { content:" \25BE"; } thead th.sorted.asc::after { content:" \25B4"; }
+.star { color:var(--gold); }
+.pill { display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid var(--line); font-size:11.5px; color:var(--muted); white-space:nowrap; }
+.pill.ok { border-color:#5c8a4d; color:#a9d99a; } .pill.bad { border-color:#8a4d4d; color:#e8a0a0; } .pill.ref { border-color:var(--gold); color:var(--gold2); }
+.foot { font-size:14.5px; color:var(--muted); margin-top:14px; border-left:3px solid #8a4d4d; padding-left:12px; }
+.callout { border:1px solid var(--gold); border-radius:16px; padding:20px 22px; background:rgba(227,178,90,.06); }
+ul.clean { padding-left:20px; } ul.clean li { margin:.35em 0; }
+code { background:#241c13; padding:1px 6px; border-radius:6px; font-size:.92em; }
+.credits li { margin:.3em 0; }
+footer { border-top:1px solid var(--line); padding:30px 0 60px; color:var(--muted); font-size:14px; }
+@media (max-width:820px) { .cards { grid-template-columns:1fr; } .topbar .btnrow a:not(.primary) { display:none; } }
+</style>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../index.html">← <span>Ink</span> from 79 AD</a>
+<div class="btnrow"><a class="btn" href="../cpu-guide/">CPU Guide</a><a class="btn" href="../start-here.html">How to look</a><a class="btn" href="../compare-models.html">Compare models</a>
+<a class="btn primary" href="#table">The leaderboard</a></div></div>
+<main class="wrap">
+<div class="hero">
+  <div class="kicker">CPU-only test · 16 open models · PHerc. 0841</div>
+  <h1>Which ink model should you run on a <span class="gold">normal computer</span>?</h1>
+  <p class="lead">The Vesuvius Challenge community has published a lot of free AI models that find the hidden ink inside 2,000-year-old burned Roman scrolls. Most tests are run on big graphics cards.
+  I don't have one, so I ran sixteen of them on an ordinary CPU, scored them against the team's own hand-painted ink labels, and wrote down what I found, limits included.</p>
+</div>
+
+<section>
+  <h2>The short answer</h2>
+  <div class="cards">
+    <div class="panel"><div class="num">1</div><h3>Argus V3 is the easy one to run</h3>
+      <p>Of the 15 fair-test models it used the least computer time (82 CPU-seconds per cm&sup2;, about 23 seconds of waiting) and sits in the lightest memory group (about 1624 MB, against about 2,400 MB for most others), while scoring a ROC-AUC of 0.935.</p></div>
+    <div class="panel"><div class="num">2</div><h3>Rectina m4 ties it on accuracy</h3>
+      <p>Rectina m4 has the top score, 0.936, but 0.935 vs 0.936 is well inside the error bars. Think of them as tied. Rectina m4 costs more: 99 CPU-s/cm&sup2; and about 2430 MB.</p></div>
+    <div class="panel"><div class="num">3</div><h3>Both beat Reader V3 by a small, real margin</h3>
+      <p>Reader V3 scores 0.916. Argus V3, Rectina m4 and Argus V3 ik-clean are each ahead of it with the uncertainty accounted for. The gap is small: a few hundredths of AUC.</p></div>
+  </div>
+  <p class="muted lede" style="margin-top:16px">One careful caveat before you read on: this is one patch of one scroll (about 1.4 cm&sup2; of labelled papyrus). Treat it as a first, honest data point, not a final ranking.</p>
+</section>
+
+<section>
+  <h2>What the models actually see</h2>
+  <p class="muted lede">The same 4.8 mm window, read by seven of the models. Top left is what the team's human labellers painted. You can see the same ink strokes emerge in the models' maps. Their styles differ: Rectina m2 is softer, Reader V4 is more speckled.</p>
+  <figure><a href="fig_panel_w00.png"><img src="fig_panel_w00.png" alt="Panel: human labels (orange ink strokes on green) beside the ink maps from Rectina m4, Argus V3, Rectina m2, Reader V3, Reader V4, ScribblePU and the leaked jeff-sub8 model for the same 4.8 mm window of PHerc. 0841" width="4800" height="2880" loading="lazy"></a>
+  <figcaption>Number in each title is the model's ROC-AUC over the whole 3.62 cm&sup2; scored region, not just this window. The red tile (jeff-sub8) was trained on this very segment, so it looks great but is excluded from the ranking.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Accuracy against cost</h2>
+  <p class="muted lede">Left means cheaper to run, up means more accurate. The gold line connects the two models nobody beats on both counts at once: Argus V3, then Rectina m4. Bubble size is memory.</p>
+  <figure><a href="fig_pareto_auc_vs_cpu.png"><img src="fig_pareto_auc_vs_cpu.png" alt="Scatter plot of ROC-AUC against CPU-seconds per square centimetre for 16 checkpoints; Argus V3 and Rectina m4 form the Pareto frontier; the leaked jeff-sub8 model is marked in red" width="3600" height="2280" loading="lazy"></a>
+  <figcaption>CPU-seconds are user plus system time over 6 threads, measured while another process on the machine used about 1.6 cores, so treat small timing gaps as rough.</figcaption></figure>
+</section>
+
+<section id="table">
+  <h2>The full leaderboard</h2>
+  <p class="muted lede">All 15 fair-test (held-out) models, best ROC-AUC first. Click any column heading to sort. Brackets are 95% confidence intervals. &ldquo;vs Reader V3&rdquo; is the paired difference in AUC with its own interval, so &ldquo;clearly better&rdquo; means the interval stays above zero.</p>
+  <div class="tablewrap"><table id="lb">
+  <thead><tr><th data-t="n">#</th><th data-t="s">Checkpoint</th><th data-t="n">ROC-AUC [95% CI]</th><th data-t="n">vs Reader V3</th><th data-t="n">clDice (thin strokes)</th><th data-t="n">PR-AUC</th><th data-t="n">CPU-s / cm&sup2;</th><th data-t="n">Wall s / cm&sup2;</th><th data-t="n">Peak RAM (MB)</th><th data-t="s">Licence</th></tr></thead>
+  <tbody>
+<tr><td data-v="1">1</td><th scope="row" data-v="Rectina m4">Rectina m4 <span class="star" title="Pareto frontier of held-out models">&#9733;</span><small>Giovanni Pellerano (evilaliv3)</small></th><td data-v="0.9359">0.936 <small>[0.909, 0.960]</small></td><td data-v="0.0197">+0.020 [+0.006, +0.037]<br><span class="pill ok">clearly better</span></td><td data-v="0.7240">0.724</td><td data-v="0.8454">0.845</td><td data-v="99.3">99</td><td data-v="27.2">27</td><td data-v="2430.1">2430</td><td>CC BY-NC 4.0</td></tr>
+<tr><td data-v="2">2</td><th scope="row" data-v="Argus V3">Argus V3 <span class="star" title="Pareto frontier of held-out models">&#9733;</span><small>ruiconte / Louis De Puyfontaine</small></th><td data-v="0.9353">0.935 <small>[0.906, 0.962]</small></td><td data-v="0.0190">+0.019 [+0.004, +0.037]<br><span class="pill ok">clearly better</span></td><td data-v="0.7787">0.779</td><td data-v="0.8389">0.839</td><td data-v="81.9">82</td><td data-v="23.2">23</td><td data-v="1623.9">1624</td><td>MIT</td></tr>
+<tr><td data-v="3">3</td><th scope="row" data-v="Rectina m2">Rectina m2<small>Giovanni Pellerano (evilaliv3)</small></th><td data-v="0.9315">0.932 <small>[0.902, 0.958]</small></td><td data-v="0.0153">+0.015 [-0.004, +0.039]<br><span class="pill">not distinguishable</span></td><td data-v="0.7213">0.721</td><td data-v="0.8076">0.808</td><td data-v="111.5">112</td><td data-v="31.9">32</td><td data-v="2427.1">2427</td><td>CC BY-NC 4.0</td></tr>
+<tr><td data-v="4">4</td><th scope="row" data-v="Argus V3 ik-clean">Argus V3 ik-clean<small>l1t-w1n</small></th><td data-v="0.9307">0.931 <small>[0.900, 0.957]</small></td><td data-v="0.0145">+0.014 [+0.005, +0.026]<br><span class="pill ok">clearly better</span></td><td data-v="0.7483">0.748</td><td data-v="0.8310">0.831</td><td data-v="99.1">99</td><td data-v="26.1">26</td><td data-v="2407.1">2407</td><td>MIT</td></tr>
+<tr><td data-v="5">5</td><th scope="row" data-v="Argus V2">Argus V2<small>ruiconte / Louis De Puyfontaine</small></th><td data-v="0.9259">0.926 <small>[0.893, 0.955]</small></td><td data-v="0.0097">+0.010 [-0.003, +0.025]<br><span class="pill">not distinguishable</span></td><td data-v="0.7113">0.711</td><td data-v="0.8220">0.822</td><td data-v="103.7">104</td><td data-v="32.1">32</td><td data-v="2442.5">2442</td><td>MIT</td></tr>
+<tr><td data-v="6">6</td><th scope="row" data-v="Reader V3">Reader V3<small>Domenico Russo</small></th><td data-v="0.9162">0.916 <small>[0.881, 0.948]</small></td><td data-v="0.0000">reference<br><span class="pill ref">reference</span></td><td data-v="0.7334">0.733</td><td data-v="0.8150">0.815</td><td data-v="106.8">107</td><td data-v="30.3">30</td><td data-v="2433.7">2434</td><td>MIT</td></tr>
+<tr><td data-v="7">7</td><th scope="row" data-v="Rectina m1">Rectina m1<small>Giovanni Pellerano (evilaliv3)</small></th><td data-v="0.9086">0.909 <small>[0.873, 0.939]</small></td><td data-v="-0.0077">-0.008 [-0.029, +0.013]<br><span class="pill">not distinguishable</span></td><td data-v="0.7094">0.709</td><td data-v="0.7805">0.781</td><td data-v="88.1">88</td><td data-v="30.7">31</td><td data-v="1622.5">1622</td><td>CC BY-NC 4.0</td></tr>
+<tr><td data-v="8">8</td><th scope="row" data-v="ScribblePU">ScribblePU<small>Domenico Russo</small></th><td data-v="0.9041">0.904 <small>[0.866, 0.937]</small></td><td data-v="-0.0121">-0.012 [-0.021, -0.005]<br><span class="pill bad">clearly worse</span></td><td data-v="0.7255">0.725</td><td data-v="0.7958">0.796</td><td data-v="98.9">99</td><td data-v="25.4">25</td><td data-v="2419.7">2420</td><td>MIT</td></tr>
+<tr><td data-v="9">9</td><th scope="row" data-v="Reader V4">Reader V4<small>Domenico Russo</small></th><td data-v="0.9009">0.901 <small>[0.864, 0.934]</small></td><td data-v="-0.0153">-0.015 [-0.036, +0.003]<br><span class="pill">not distinguishable</span></td><td data-v="0.7091">0.709</td><td data-v="0.7733">0.773</td><td data-v="98.6">99</td><td data-v="27.1">27</td><td data-v="2399.8">2400</td><td>MIT</td></tr>
+<tr><td data-v="10">10</td><th scope="row" data-v="Rectina m3">Rectina m3<small>Giovanni Pellerano (evilaliv3)</small></th><td data-v="0.9007">0.901 <small>[0.866, 0.934]</small></td><td data-v="-0.0156">-0.016 [-0.033, -0.001]<br><span class="pill bad">clearly worse</span></td><td data-v="0.6986">0.699</td><td data-v="0.7984">0.798</td><td data-v="88.9">89</td><td data-v="34.8">35</td><td data-v="1639.1">1639</td><td>CC BY-NC 4.0</td></tr>
+<tr><td data-v="11">11</td><th scope="row" data-v="Reader V2">Reader V2<small>Domenico Russo</small></th><td data-v="0.8769">0.877 <small>[0.831, 0.918]</small></td><td data-v="-0.0393">-0.039 [-0.065, -0.019]<br><span class="pill bad">clearly worse</span></td><td data-v="0.6592">0.659</td><td data-v="0.7503">0.750</td><td data-v="98.3">98</td><td data-v="38.6">39</td><td data-v="1610.0">1610</td><td>MIT</td></tr>
+<tr><td data-v="12">12</td><th scope="row" data-v="Argus V1">Argus V1<small>ruiconte / Louis De Puyfontaine</small></th><td data-v="0.8633">0.863 <small>[0.817, 0.903]</small></td><td data-v="-0.0529">-0.053 [-0.078, -0.028]<br><span class="pill bad">clearly worse</span></td><td data-v="0.6250">0.625</td><td data-v="0.6888">0.689</td><td data-v="107.7">108</td><td data-v="31.5">32</td><td data-v="2487.6">2488</td><td>MIT</td></tr>
+<tr><td data-v="13">13</td><th scope="row" data-v="ink_9um seed 43">ink_9um seed 43<small>Vesuvius Challenge team</small></th><td data-v="0.7806">0.781 <small>[0.712, 0.839]</small></td><td data-v="-0.1356">-0.136 [-0.199, -0.085]<br><span class="pill bad">clearly worse</span></td><td data-v="0.4966">0.497</td><td data-v="0.5674">0.567</td><td data-v="85.8">86</td><td data-v="29.0">29</td><td data-v="1612.8">1613</td><td>MIT</td></tr>
+<tr><td data-v="14">14</td><th scope="row" data-v="TequilaYuen (production)">TequilaYuen (production)<small>TequilaYuen</small></th><td data-v="0.7594">0.759 <small>[0.699, 0.808]</small></td><td data-v="-0.1568">-0.157 [-0.200, -0.120]<br><span class="pill bad">clearly worse</span></td><td data-v="0.5063">0.506</td><td data-v="0.5686">0.569</td><td data-v="87.2">87</td><td data-v="29.0">29</td><td data-v="1630.1">1630</td><td>CC BY-NC 4.0</td></tr>
+<tr><td data-v="15">15</td><th scope="row" data-v="ink_9um seed 42">ink_9um seed 42<small>Vesuvius Challenge team</small></th><td data-v="0.7460">0.746 <small>[0.691, 0.806]</small></td><td data-v="-0.1702">-0.170 [-0.224, -0.120]<br><span class="pill bad">clearly worse</span></td><td data-v="0.4187">0.419</td><td data-v="0.5479">0.548</td><td data-v="93.5">94</td><td data-v="36.9">37</td><td data-v="1615.4">1615</td><td>MIT</td></tr>
+  </tbody></table></div>
+  <p class="caption">&#9733; = Pareto frontier among fair-test models. Scored on PHerc. 0841 segment w00, a 3.62 cm&sup2; region (1.4 cm&sup2; labelled), at 9.366 &micro;m. 6 threads, batch 2, one checkpoint at a time on an 8-thread CPU box. Full numbers: <a href="leaderboard.json">leaderboard.json</a> and <a href="leaderboard.md">leaderboard.md</a>.</p>
+  <p class="foot"><b>Unranked, shown for reference only:</b> jeff-sub8-reader (jeff / jeffchen, re-hosted by pscamillo) scores ROC-AUC 0.943 [0.912, 0.967], clDice 0.804, 113 CPU-s/cm&sup2;, 2388 MB. Its stored training config samples PHerc0841 w00 and ag405 (and PHerc1447), so it has already seen the answers and cannot be compared fairly with the others. No criticism of the author is meant: it is simply a different kind of test.</p>
+</section>
+
+<section>
+  <h2>Why a second, &ldquo;thin stroke&rdquo; score?</h2>
+  <p class="lede">The human labels are painted with a fat brush. A model that draws careful, thin strokes (like Reader V4 and ScribblePU, which are built to separate letters) gets marked down by the usual scores simply because its lines are thinner than the paint. clDice only checks whether the centre line of each stroke is in the right place, so it is kinder to them.</p>
+  <ul class="clean lede">
+    <li>Reader V4: its Dice (0.623) is its weakest score, but on clDice it reaches 0.709, within 0.03 of Reader V3 (0.733).</li>
+    <li>ScribblePU: clDice 0.725 against Reader V3's 0.733 (Dice 0.691). Small gap on this score, and no model overtakes Reader V3 because of it except Argus V3 and Argus V3 ik-clean.</li>
+    <li>Argus V3 has the best clDice of the fair-test models: 0.779.</li>
+    <li>No metric here measures letter separation directly, which is what Reader V4 and ScribblePU were built for. So this leaderboard may under-rate them.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Honest limits</h2>
+  <div class="callout"><ul class="clean" style="margin:0">
+    <li><b>One patch.</b> One segment of one scroll (PHerc. 0841 w00; 3.62 cm&sup2; scored, about 1.4 cm&sup2; labelled). Differences under about 0.01 AUC are not meaningful. Two more 0841 views (ag896, ag405) and PHerc. 1447 are downloaded but were not run; they would add robustness more than independence, and 1447's labels were refined with a model in the loop.</li>
+    <li><b>2.4 &micro;m to 9 &micro;m domain gap.</b> The organisers' ink_9um seeds (0.746 and 0.781) and TequilaYuen's production model (0.759) score far lower here. They were trained mostly on 2.4 &micro;m scan renders, and TequilaYuen's own model card reports 0.75 to 0.78 on 0841. So this most likely reflects the data gap, not a flaw in those models.</li>
+    <li><b>Thick labels.</b> AUC and Dice favour thick outputs; clDice only partly fixes that.</li>
+    <li><b>Default settings.</b> One forward pass, no test-time tricks. The authors' own numbers (often with other settings) will differ.</li>
+    <li><b>Leakage checks rest on stored configs and model cards.</b> For several models the config is inherited, so the card is the main evidence. Authors peeking at 0841 can't be fully ruled out except where the card says so (Argus V3).</li>
+    <li><b>Timing is approximate.</b> Another process on the machine used about 1.6 cores throughout, and I did not re-run a clean 2-thread profile. An earlier 2-thread run on a loaded machine measured 98 to 127 CPU-s/cm&sup2;.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>Run it yourself</h2>
+  <p class="lede">Everything here came out of one script. A 2-minute smoke test runs one model on a small window and checks the scoring end to end without touching the full results.</p>
+  <div class="btnrow">
+    <a class="btn primary" href="reproduce.sh">reproduce.sh</a><a class="btn" href="leaderboard.json">leaderboard.json</a><a class="btn" href="REPORT.md">Full report (REPORT.md)</a>
+  </div>
+  <p class="caption"><code>./reproduce.sh --check</code> to verify prerequisites, <code>./reproduce.sh --smoke</code> for the quick test, <code>THREADS=6 ./reproduce.sh</code> for the full 16-checkpoint run. It needs the Vesuvius CPU Reader and a pinned villa checkout; see the header of the script.</p>
+</section>
+
+<section>
+  <h2>How this was made</h2>
+  <p class="lede">I'm not a programmer by background. I ran this test with AI assistance, entirely on a CPU with no GPU: the AI helped write and run the scoring scripts, and I checked the numbers and the leakage evidence. The analysis scripts, raw logs and every number are in the files above so anyone can check them. No new reading of any scroll text is claimed here; this only compares published models against the team's published labels.</p>
+</section>
+
+<section class="credits">
+  <h2>Thank you</h2>
+  <ul class="clean credits">
+    <li><b>The Vesuvius Challenge team</b>: the scans, surface volumes, the PHerc. 0841 human ink labels, the ink_9um network and seeds, and the open data this all stands on.</li>
+    <li><b>Domenico Russo</b>: Reader V2, V3, V4 and ScribblePU, plus his August GPU benchmark and inkbench, whose canvas-map code, checkpoint pins and leakage lists made this test possible.</li>
+    <li><b>ruiconte / Louis De Puyfontaine</b>: Argus V1, V2 and V3. <b>l1t-w1n</b>: argus-v3-ik-clean.</li>
+    <li><b>Giovanni Pellerano (evilaliv3)</b>: Rectina m1 to m4.</li>
+    <li><b>TequilaYuen</b>: the cross-scroll production model. <b>jeff (jeffchen)</b> and <b>pscamillo</b>: the sub-8 model and its re-host.</li>
+    <li><b>Chris Thomas and Sebastien Chicoineau</b>: the tifxyz canvas map that lets human labels be moved exactly onto the scan grid. <b>Shit et al. (CVPR 2021)</b>: clDice.</li>
+    <li>Benchmark harness and CPU runs: Jamie Manning, with AI assistance.</li>
+  </ul>
+</section>
+</main>
+<div class="wrap"><p><a href="../index.html">Back to the gallery</a> · <a href="../cpu-guide/">CPU Guide: Vesuvius on a normal computer</a></p></div>
+<footer><div class="wrap">Data: Vesuvius Challenge open data, CC BY-NC 4.0. Checkpoint licences are listed in the table (MIT or CC BY-NC 4.0). Fonts: Cormorant (OFL, see assets/fonts/OFL-Cormorant.txt).</div></footer>
+<script>
+(function () {
+  var t = document.getElementById('lb'), ths = t.tHead.rows[0].cells, tb = t.tBodies[0];
+  function val(c, num) { var v = c.getAttribute('data-v'); if (v === null) v = c.textContent; return num ? parseFloat(v) : v.toLowerCase(); }
+  Array.prototype.forEach.call(ths, function (th, i) {
+    th.addEventListener('click', function () {
+      var num = th.getAttribute('data-t') === 'n', asc = !th.classList.contains('asc') || !th.classList.contains('sorted');
+      Array.prototype.forEach.call(ths, function (x) { x.classList.remove('sorted', 'asc'); });
+      th.classList.add('sorted'); if (asc) th.classList.add('asc');
+      var rows = Array.prototype.slice.call(tb.rows);
+      rows.sort(function (a, b) { var x = val(a.cells[i], num), y = val(b.cells[i], num); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+      rows.forEach(function (r) { tb.appendChild(r); });
+    });
+  });
+})();
+<\/script>
+<script data-goatcounter="https://scrollgallery.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
