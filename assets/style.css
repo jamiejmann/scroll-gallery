@@ -224,3 +224,13 @@ footer a.btn.getapp { color:var(--gold2, #f0c674); text-decoration:none; }
 .cmp .caution { margin-top: 18px; }
 .cmp .caution h3 { color: #e8a090; }
 @media (max-width: 760px) { .cmp-grid { grid-template-columns: 1fr; } }
+
+/* Front page: why-it-matters line and "Want more?" section */
+.hero p.why-matters { margin: 16px 0 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--gold); color: var(--muted); font-size: 17px; max-width: 34em; }
+.hero p.why-matters b { color: var(--gold2); }
+.morelink { display: flex; flex-direction: column; text-decoration: none; color: var(--text); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.morelink:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.5), 0 0 0 1px var(--gold); }
+.morelink p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.morelink .go { color: var(--gold2); font-weight: 600; font-size: 15px; margin-top: auto; }
+@media (max-width: 860px) { .hero p.why-matters { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .morelink { transition: none; } }
